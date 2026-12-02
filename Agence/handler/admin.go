@@ -5,7 +5,9 @@ import (
 	"net/http"
 	"richnou-immo/agence/database"
 	"richnou-immo/agence/models"
+	"strconv"
 
+	// "go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
@@ -59,4 +61,76 @@ func ImportAnnonces(w http.ResponseWriter, r *http.Request) {
         })
 
 
+}
+
+func DeleteAnnonceById(w http.ResponseWriter, r *http.Request){
+
+     ctx := r.Context()
+
+     id, err := strconv.Atoi(r.PathValue("id"))
+
+    if err != nil{
+        http.Error(w, "erreur recuperation id",400)
+        return
+     }
+
+     res, err := database.DeleteAnnonceByID(ctx, id)
+
+     if err != nil{
+         http.Error(w,"erreur suppression bdd", 400)
+         return
+     }
+
+     if res == 0{
+         http.Error(w,"Annonce introuvable", 404)
+         return
+     }
+ w.WriteHeader(http.StatusNoContent)
+
+    
+}
+
+func GetStats(w http.ResponseWriter, r *http.Request) {
+    stats :=  map[string]interface{}{
+	        "total_annonces": 20,
+            "prix_moyen": 262500,
+            "surface_moyenne": 82.5,
+	}
+
+    w.Header().Set("Content-Type", "application/json")
+    json.NewEncoder(w).Encode(stats)
+    
+}
+
+func UpdateAnnonce(w http.ResponseWriter, r *http.Request) {
+    ctx := r.Context()
+
+    id, err := strconv.Atoi(r.PathValue("id"))
+    if err != nil {
+        http.Error(w, "Id invalide", http.StatusBadRequest)
+        return
+    }
+
+    var annonce models.Annonce
+    err = json.NewDecoder(r.Body).Decode(&annonce)
+    if err != nil {
+        http.Error(w, "Erreur de décodage JSON", http.StatusBadRequest)
+        return
+    }
+
+    annonce.ID = id
+
+    res, err := database.UpdateAnnonce(ctx, annonce)
+    if err != nil {
+        http.Error(w, "Erreur lors de la mise à jour de l'annonce", http.StatusInternalServerError)
+        return
+    }
+
+    if res == 0 {
+        http.Error(w, "Annonce introuvable", http.StatusNotFound)
+        return
+    }
+
+
+    w.WriteHeader(http.StatusNoContent)
 }

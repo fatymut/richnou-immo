@@ -13,9 +13,12 @@ import (
 
 
 
-func GetAllAnnonces(ctx context.Context, filter bson.M, limit int64, skip int64, sortField string, sortOrder int64) ([]models.Annonce, error) {
+func GetAllAnnonces(ctx context.Context, filter bson.M, limit int64, skip int64, sortField string, sortOrder int64) ([]models.Annonce, int64, error) {
 
-	
+totalCount, err := Database.Collection("annonces").CountDocuments(ctx, filter)
+	if err != nil{
+		return nil,0, fmt.Errorf("erreur recup annonces: %v", err)
+	}
 
 	annonces := []models.Annonce{}
 
@@ -23,23 +26,23 @@ func GetAllAnnonces(ctx context.Context, filter bson.M, limit int64, skip int64,
 
 	cursor, err := Database.Collection("annonces").Find(ctx, filter,opts)
 	if err != nil {
-		return nil, fmt.Errorf("erreur recup annonces: %v", err)
+		return nil,0, fmt.Errorf("erreur recup annonces: %v", err)
 	}
 	defer cursor.Close(ctx)
 
 	for cursor.Next(ctx) {
 		var annonce models.Annonce
 		if err := cursor.Decode(&annonce); err != nil {
-			return nil, fmt.Errorf("erreur de décodage de l'annonce: %v", err)
+			return nil, 0, fmt.Errorf("erreur de décodage de l'annonce: %v", err)
 		}
 		annonces = append(annonces, annonce)
 	}
 
 	if err := cursor.Err(); err != nil {
-		return nil, fmt.Errorf("cursor error: %v", err)
+		return nil, 0, fmt.Errorf("cursor error: %v", err)
 	}
 
-	return annonces,nil
+	return annonces,totalCount,nil
 }
 
 func GetAnnonceByID(ctx context.Context, id int) (models.Annonce, error) {
@@ -54,7 +57,6 @@ func GetAnnonceByID(ctx context.Context, id int) (models.Annonce, error) {
 }
 
 func ExportAnnonces(ctx context.Context) ([]models.Annonce, error) {
-    // Récupérer toutes les annonces, triées par ID
 	annonces := []models.Annonce{}
 
 	opt := options.Find().SetSort(bson.D{{Key : "id", Value : 1}})
@@ -88,3 +90,33 @@ func ImportAnnonces(ctx context.Context, annonces []models.Annonce) error {
 
     return nil
 }
+
+
+
+
+func DeleteAnnonceByID(ctx context.Context, id int) (int64, error) {
+
+	result , err := Database.Collection("annonces").DeleteOne(ctx, bson.M{"id": id})
+
+	if err != nil{
+		return 0, fmt.Errorf("erreur suppression : %w", err)
+	}
+
+
+
+	return result.DeletedCount, nil
+
+}
+
+func UpdateAnnonce(ctx context.Context, annonce models.Annonce) (int64, error) {
+
+	filter := bson.M{"id": annonce.ID}
+	update := bson.M{"$set": annonce}
+	result, err := Database.Collection("annonces").UpdateOne(ctx, filter, update)
+	if err != nil {
+		return 0, fmt.Errorf("erreur lors de la mise à jour de l'annonce : %w", err)
+	}
+
+	
+	return result.ModifiedCount, nil
+}	

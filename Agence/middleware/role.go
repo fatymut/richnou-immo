@@ -1,25 +1,33 @@
-
 package middleware
 
 import "net/http"
 
-func RequireRole(requiredRole string) func(http.Handler) http.Handler {
-    return func(next http.Handler) http.Handler {
-        return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+type RoleMiddleware struct {
+    requiredRole string
+    next         http.Handler
+}
 
-            role, ok := r.Context().Value(roleKey).(string)
+func (middleware RoleMiddleware) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
-            if !ok {
-                http.Error(w, "Authentification requise", http.StatusUnauthorized)
-                return
-            }
+    role, ok := r.Context().Value(roleKey).(string)
 
-            if role != requiredRole {
-                http.Error(w, "Accès interdit", http.StatusForbidden)
-                return
-            }
+    if !ok {
+        http.Error(w, "Authentification requise", http.StatusUnauthorized)
+        return
+    }
 
-            next.ServeHTTP(w, r)
-        })
+    if role != middleware.requiredRole {
+        http.Error(w, "Accès interdit", http.StatusForbidden)
+        return
+    }
+
+    middleware.next.ServeHTTP(w, r)
+}
+
+func RequireRole(requiredRole string, next http.Handler) http.Handler {
+
+    return RoleMiddleware{
+        requiredRole: requiredRole,
+        next:         next,
     }
 }

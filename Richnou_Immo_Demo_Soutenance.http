@@ -1,0 +1,50 @@
+
+
+@baseUrl = http://localhost:8080
+@idAnnonce = 3
+@tokenAdmin = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTYyNDczNjUsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4ifQ.h0e7cGxPUvQrJJH7VQu6MGCAOY0zx1qznJ_X6PAML6U
+
+### 1. Verifier que l'API Agence repond
+GET {{baseUrl}}/health
+
+### 2. Lister les annonces et les metadonnees de pagination
+GET {{baseUrl}}/annonces?page=1&limit=5
+
+### 3. Montrer les filtres, le tri et la pagination
+GET {{baseUrl}}/annonces?ville=Toulouse&limit=5&page=1&sort=prix
+
+### 4. Detail d'une annonce enrichi par gRPC
+GET {{baseUrl}}/annonces/{{idAnnonce}}
+
+### 5. Authentification (optionnel, corps a adapter aux identifiants de demonstration)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{"username":"admin","password":"Admin123!"}
+
+### 6. Route reservee a l'administrateur (si temps disponible)
+GET {{baseUrl}}/admin/export
+Authorization: Bearer {{tokenAdmin}}
+
+### 7. Controle d'acces : meme endpoint sans token 
+Executer la ligne GET suivante seule pour verifier le 401.
+GET {{baseUrl}}/admin/export
+
+### DELETE - Supprimer une annonce (admin)
+DELETE http://localhost:8080/admin/annonces/20
+Authorization: Bearer {{tokenAdmin}}
+
+### PUT - Modifier une annonce (admin)
+PUT http://localhost:8080/admin/annonces/3
+Authorization: Bearer {{{{tokenAdmin}}}}
+Content-Type: application/json
+
+{
+    "titre": "Appartement T3 rénové",
+    "description": "Appartement proche du centre",
+    "ville": "Colomiers",
+    "code_postal": "31770",
+    "type": "appartement",
+    "surface": 65,
+    "prix": 220000
+}

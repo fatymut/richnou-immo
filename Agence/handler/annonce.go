@@ -1,6 +1,7 @@
 package handler
 
 import (
+	
 	"encoding/json"
 	"math"
 	"net/http"
@@ -8,7 +9,7 @@ import (
 	"richnou-immo/agence/database"
 	"richnou-immo/agence/grpc"
 	"richnou-immo/agence/models"
-	reseau "richnou-immo/agence/proto"
+	"richnou-immo/agence/proto"
 	"strconv"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -32,6 +33,7 @@ func GetAnnonces(w http.ResponseWriter, r *http.Request) {
     var limit int64 = 5
     var page int64= 1
     var err error
+    var hasNextPage bool = false
 
     var sortField = "id"
     var sortOrder int64 = 1 // 1 pour ascendant, -1 pour descendant
@@ -99,6 +101,34 @@ func GetAnnonces(w http.ResponseWriter, r *http.Request) {
         
     }
 
+        if r.URL.Query().Get("prix_min") != "" {
+        prixMin, err := strconv.ParseFloat(r.URL.Query().Get("prix_min"),64)
+
+        if err != nil || math.IsNaN(prixMin) || math.IsInf(prixMin, 0){
+			http.Error(w, "prix_min doit être un nombre", http.StatusBadRequest)
+			return
+		}
+         if prixMin < 1{
+            http.Error(w, "prix_min doit être superieur a 0", http.StatusBadRequest)
+            return
+
+        }
+
+        filter["prix"] = bson.M{"$gte": prixMin}
+        
+    }
+
+     if r.URL.Query().Get("type") != "" {
+        typeAnnonce := r.URL.Query().Get("type")
+
+        if  typeAnnonce != "appartement" && typeAnnonce != "maison"{
+            http.Error(w, "type doit etre appartement ou maison", http.StatusBadRequest)
+            return
+        }
+    filter["type"] = typeAnnonce
+        
+    }
+
         if r.URL.Query().Get("surface_min") != "" {
         surfaceMin, err := strconv.ParseFloat(r.URL.Query().Get("surface_min"),64)
 
@@ -125,14 +155,31 @@ func GetAnnonces(w http.ResponseWriter, r *http.Request) {
     }
     
     ctx := r.Context()
-    annonces, err := database.GetAllAnnonces(ctx,filter, limit, skip, sortField, sortOrder)
+    annonces, totalCount, err := database.GetAllAnnonces(ctx,filter, limit, skip, sortField, sortOrder)
     if err != nil {
         http.Error(w, err.Error(), http.StatusInternalServerError)
         return
     }
 
+
+totalPages := (totalCount + limit - 1) / limit
+
+if(totalCount > limit * page){
+    hasNextPage = true
+}
+
+data :=  map[string]interface{}{
+	        "total_annonces": totalCount,
+            "annonces": annonces,
+            "limit":limit,
+            "pages" : page,
+            "total_pages":totalPages,
+            "has_next_page": hasNextPage,
+	}
+
+
     w.Header().Set("Content-Type", "application/json")
-    json.NewEncoder(w).Encode(annonces)
+    json.NewEncoder(w).Encode(data)
 }
 
 
@@ -186,5 +233,7 @@ client, connexion, err := grpcclient.ConnecterReseau(adresseReseau)
     w.Header().Set("Content-Type", "application/json")
     json.NewEncoder(w).Encode(resultat)
 }
+
+
 
 

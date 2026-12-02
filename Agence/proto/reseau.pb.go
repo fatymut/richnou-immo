@@ -76,6 +76,7 @@ type Etablissement struct {
 	CodePostal    string                 `protobuf:"bytes,7,opt,name=code_postal,json=codePostal,proto3" json:"code_postal,omitempty"`
 	Ville         string                 `protobuf:"bytes,8,opt,name=ville,proto3" json:"ville,omitempty"`
 	Departement   string                 `protobuf:"bytes,9,opt,name=departement,proto3" json:"departement,omitempty"`
+	Telephone     string                 `protobuf:"bytes,10,opt,name=telephone,proto3" json:"telephone,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -173,6 +174,13 @@ func (x *Etablissement) GetDepartement() string {
 	return ""
 }
 
+func (x *Etablissement) GetTelephone() string {
+	if x != nil {
+		return x.Telephone
+	}
+	return ""
+}
+
 type EtablissementsResponse struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Etablissements []*Etablissement       `protobuf:"bytes,1,rep,name=etablissements,proto3" json:"etablissements,omitempty"`
@@ -224,7 +232,7 @@ const file_reseau_proto_rawDesc = "" +
 	"\freseau.proto\x12\x06reseau\"4\n" +
 	"\x11CodePostalRequest\x12\x1f\n" +
 	"\vcode_postal\x18\x01 \x01(\tR\n" +
-	"codePostal\"\xf8\x01\n" +
+	"codePostal\"\x96\x02\n" +
 	"\rEtablissement\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05titre\x18\x02 \x01(\tR\x05titre\x12\x1c\n" +
@@ -235,7 +243,9 @@ const file_reseau_proto_rawDesc = "" +
 	"\vcode_postal\x18\a \x01(\tR\n" +
 	"codePostal\x12\x14\n" +
 	"\x05ville\x18\b \x01(\tR\x05ville\x12 \n" +
-	"\vdepartement\x18\t \x01(\tR\vdepartement\"W\n" +
+	"\vdepartement\x18\t \x01(\tR\vdepartement\x12\x1c\n" +
+	"\ttelephone\x18\n" +
+	" \x01(\tR\ttelephone\"W\n" +
 	"\x16EtablissementsResponse\x12=\n" +
 	"\x0eetablissements\x18\x01 \x03(\v2\x15.reseau.EtablissementR\x0eetablissements2_\n" +
 	"\rReseauService\x12N\n" +
