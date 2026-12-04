@@ -1,0 +1,750 @@
+[
+  {
+    "nom": "Saint-Gaudens",
+    "libellecourt": "SGD",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 0.729104,
+      "lat": 43.105034
+    },
+    "codeinsee": "31483",
+    "codes_uic": "87611137",
+    "id": "1e1be96d-8a6b-463e-bb70-2a58c7d7f147",
+    "adresse": {
+      "rue": "11 Boulevard Leon Gambetta",
+      "code_postal": "31800",
+      "ville": "Saint-Gaudens"
+    }
+  },
+  {
+    "nom": "Boussens",
+    "libellecourt": "BQY",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 0.972543,
+      "lat": 43.179617
+    },
+    "codeinsee": "31084",
+    "codes_uic": "87611095",
+    "id": "2b3ede63-56f8-4d25-88bc-176fda7f100e",
+    "adresse": {
+      "rue": "6 Avenue de la Gare",
+      "code_postal": "31360",
+      "ville": "Boussens"
+    }
+  },
+  {
+    "nom": "Colomiers Lycée International",
+    "libellecourt": "LYF",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.3141157,
+      "lat": 43.6163055
+    },
+    "codeinsee": "31149",
+    "codes_uic": "87611921",
+    "id": "2c2a7201-9bcf-4603-96f3-4f684a59699b",
+    "adresse": {
+      "rue": "1 Allée Pierre de Ronsard",
+      "code_postal": "31770",
+      "ville": "Colomiers"
+    }
+  },
+  {
+    "nom": "Baziège",
+    "libellecourt": "BAZ",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.6205019,
+      "lat": 43.4535696
+    },
+    "codeinsee": "31048",
+    "codes_uic": "87611723",
+    "id": "3a6225a9-014b-47ee-a328-f3adf3e1f4f7",
+    "adresse": {
+      "rue": "300 Avenue de San Matéo",
+      "code_postal": "31450",
+      "ville": "Baziège"
+    }
+  },
+  {
+    "nom": "Pibrac",
+    "libellecourt": "PBR",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.289237,
+      "lat": 43.621364
+    },
+    "codeinsee": "31417",
+    "codes_uic": "87611830",
+    "id": "3d52f12c-b256-4fd0-887f-2a23d206bcc1",
+    "adresse": {
+      "rue": "1 Impasse de la Gare",
+      "code_postal": "31820",
+      "ville": "Pibrac"
+    }
+  },
+  {
+    "nom": "Carbonne",
+    "libellecourt": "COA",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.212531,
+      "lat": 43.298206
+    },
+    "codeinsee": "31107",
+    "codes_uic": "87611061",
+    "id": "4b9d4f6e-fff0-4386-8e20-93feb94ace12",
+    "adresse": {
+      "rue": "3 boulevard de la Gare",
+      "code_postal": "31390",
+      "ville": "Carbonne"
+    }
+  },
+  {
+    "nom": "Villefranche-de-Lauragais",
+    "libellecourt": "VDL",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.714725,
+      "lat": 43.398537
+    },
+    "codeinsee": "31582",
+    "codes_uic": "87615013",
+    "id": "5ebd2400-4904-419b-98d9-d4c93badb038",
+    "adresse": {
+      "rue": "10 Avenue du General Sarrail",
+      "code_postal": "31290",
+      "ville": "Villefranche-de-Lauragais"
+    }
+  },
+  {
+    "nom": "Labège Village",
+    "libellecourt": "LEJ",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.5329207,
+      "lat": 43.5305367
+    },
+    "codeinsee": "31254",
+    "codes_uic": "87612028",
+    "id": "5fc57be1-b33f-4495-80b6-fd3e9873ab7e",
+    "adresse": {
+      "rue": "19 Avenue Jacques Brel",
+      "code_postal": "31670",
+      "ville": "Labège"
+    }
+  },
+  {
+    "nom": "Saint-Cyprien Arènes",
+    "libellecourt": "TEW",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.417986,
+      "lat": 43.593438
+    },
+    "codeinsee": "31555",
+    "codes_uic": "87446179",
+    "id": "6c2f21ad-e55b-4d8a-a24c-674496c8118b",
+    "adresse": {
+      "rue": "7 Place Agapito Nadal",
+      "code_postal": "31300",
+      "ville": "Toulouse"
+    }
+  },
+  {
+    "nom": "Brax - Léguevin",
+    "libellecourt": "BXL",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.236922,
+      "lat": 43.614887
+    },
+    "codeinsee": "31088",
+    "codes_uic": "87611822",
+    "id": "06c126cf-8089-44c1-8bfb-1678b31f7b26",
+    "adresse": {
+      "rue": "4 Rue de Laprade",
+      "code_postal": "31490",
+      "ville": "Brax"
+    }
+  },
+  {
+    "nom": "Montréjeau - Gourdan-Polignan",
+    "libellecourt": "MTJ",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 0.5735,
+      "lat": 43.078109
+    },
+    "codeinsee": "31224",
+    "codes_uic": "87611152",
+    "id": "6e75c42d-a72e-45dd-8c0d-5dd5d8b5937e",
+    "adresse": {
+      "rue": "1 Rue René Arnaud",
+      "code_postal": "31210",
+      "ville": "Gourdan-Polignan"
+    }
+  },
+  {
+    "nom": "Montastruc-la-Conseillère",
+    "libellecourt": "MCL",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.5979,
+      "lat": 43.715985
+    },
+    "codeinsee": "31358",
+    "codes_uic": "87615369",
+    "id": "8e59f324-d0bd-443b-b5a3-0c2d73f1e369",
+    "adresse": {
+      "rue": "489 Avenue du Chemin de Ronde",
+      "code_postal": "31380",
+      "ville": "Montastruc-la-Conseillère"
+    }
+  },
+  {
+    "nom": "Portet Saint-Simon",
+    "libellecourt": "PSS",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.389243,
+      "lat": 43.527904
+    },
+    "codeinsee": "31433",
+    "codes_uic": "87611400",
+    "id": "9da4bd09-0909-4ba0-ac33-984cde420133",
+    "adresse": {
+      "rue": "40 Avenue de la Gare",
+      "code_postal": "31120",
+      "ville": "Portet-sur-Garonne"
+    }
+  },
+  {
+    "nom": "Les Ramassiers",
+    "libellecourt": "RAM",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.3528032,
+      "lat": 43.6024594
+    },
+    "codeinsee": "31555",
+    "codes_uic": "87353581",
+    "id": "14d640da-d80c-4ee1-a9cd-eee163b1026f",
+    "adresse": {
+      "rue": "16 Impasse Jeanne Benozzi",
+      "code_postal": "31300",
+      "ville": "Toulouse"
+    }
+  },
+  {
+    "nom": "Montrabé",
+    "libellecourt": "MTB",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.5240482,
+      "lat": 43.6450204
+    },
+    "codeinsee": "31389",
+    "codes_uic": "87611848",
+    "id": "19e74c16-f37a-4020-b275-099a2a48ec1d",
+    "adresse": {
+      "rue": "8 Allée de la Gare",
+      "code_postal": "31850",
+      "ville": "Montrabé"
+    }
+  },
+  {
+    "nom": "Cazères",
+    "libellecourt": "CZG",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.083106,
+      "lat": 43.212834
+    },
+    "codeinsee": "31135",
+    "codes_uic": "87611079",
+    "id": "26c3d8dd-edc2-4fa1-8114-af2c0c762105",
+    "adresse": {
+      "rue": "6 Boulevard de la Gare",
+      "code_postal": "31220",
+      "ville": "Cazères"
+    }
+  },
+  {
+    "nom": "Saint-Martory",
+    "libellecourt": "SYM",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 0.934859,
+      "lat": 43.1385721
+    },
+    "codeinsee": "31503",
+    "codes_uic": "87611103",
+    "id": "29b0fcff-dd2c-4059-9da7-b2d7efb37f99",
+    "adresse": {
+      "rue": "289 Rue des Ecoles",
+      "code_postal": "31360",
+      "ville": "Saint-Martory"
+    }
+  },
+  {
+    "nom": "Longages - Noé",
+    "libellecourt": "LNN",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.2519529,
+      "lat": 43.3563239
+    },
+    "codeinsee": "31303",
+    "codes_uic": "87611053",
+    "id": "79b1306a-db75-4449-b996-7aead2c92c62",
+    "adresse": {
+      "rue": "17 Avenue de la Gare",
+      "code_postal": "31410",
+      "ville": "Longages"
+    }
+  },
+  {
+    "nom": "Roquesérière - Buzet",
+    "libellecourt": "RQE",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.6198753,
+      "lat": 43.7512472
+    },
+    "codeinsee": "31094",
+    "codes_uic": "87615351",
+    "id": "80bea3e5-830d-488b-8117-dd26d0b99a84",
+    "adresse": {
+      "rue": "91 Route ROQUESERIERE",
+      "code_postal": "31660",
+      "ville": "Buzet-sur-Tarn"
+    }
+  },
+  {
+    "nom": "Auterive",
+    "libellecourt": "AIE",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.468831,
+      "lat": 43.348993
+    },
+    "codeinsee": "31033",
+    "codes_uic": "87611384",
+    "id": "96bd3a75-e236-4e20-8e3c-42b16172600a",
+    "adresse": {
+      "rue": "24 Boulevard Séverine",
+      "code_postal": "31190",
+      "ville": "Auterive"
+    }
+  },
+  {
+    "nom": "Castelnau-d'Estrétefonds",
+    "libellecourt": "CDF",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.341761,
+      "lat": 43.786196
+    },
+    "codeinsee": "31118",
+    "codes_uic": "87611665",
+    "id": "507ff14b-a91c-4caf-a5d8-6dea5dabbed6",
+    "adresse": {
+      "rue": "13 Chemin de la Gare",
+      "code_postal": "31620",
+      "ville": "Castelnau-d'Estrétefonds"
+    }
+  },
+  {
+    "nom": "Toulouse Matabiau",
+    "libellecourt": "TSE",
+    "segment_drg": "A",
+    "position_geographique": {
+      "lon": 1.453616,
+      "lat": 43.611206
+    },
+    "codeinsee": "31555",
+    "codes_uic": "87611004",
+    "id": "876acd6d-c67b-47fd-95ee-f2b13b33508e",
+    "adresse": {
+      "rue": "64 Boulevard Pierre Semard",
+      "code_postal": "31000",
+      "ville": "Toulouse"
+    }
+  },
+  {
+    "nom": "Escalquens",
+    "libellecourt": "EQA",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.5422774,
+      "lat": 43.5170958
+    },
+    "codeinsee": "31169",
+    "codes_uic": "87611707",
+    "id": "07544f00-09ef-4dd4-951c-939a8baf08e6",
+    "adresse": {
+      "rue": "19 Avenue de la Gare",
+      "code_postal": "31750",
+      "ville": "Escalquens"
+    }
+  },
+  {
+    "nom": "Venerque - Vernet",
+    "libellecourt": "VQV",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.426079,
+      "lat": 43.433361
+    },
+    "codeinsee": "31574",
+    "codes_uic": "87611392",
+    "id": "21005a8d-57d0-4d80-a6dc-b617d15fbddb",
+    "adresse": {
+      "rue": "410 Rue des Vieilles Vignes",
+      "code_postal": "31810",
+      "ville": "Vernet"
+    }
+  },
+  {
+    "nom": "Muret",
+    "libellecourt": "MET",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.324449,
+      "lat": 43.464824
+    },
+    "codeinsee": "31395",
+    "codes_uic": "87611038",
+    "id": "36136dd9-70f7-4238-bc1a-34ca447ce226",
+    "adresse": {
+      "rue": "49 Boulevard Edgar Faure",
+      "code_postal": "31600",
+      "ville": "Muret"
+    }
+  },
+  {
+    "nom": "Martres-Tolosane",
+    "libellecourt": "MXA",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.0167558,
+      "lat": 43.1962069
+    },
+    "codeinsee": "31324",
+    "codes_uic": "87611087",
+    "id": "63369d1d-4c3d-4534-a090-05e8e40aef1c",
+    "adresse": {
+      "rue": "30 Rue du Portail",
+      "code_postal": "31220",
+      "ville": "Martres-Tolosane"
+    }
+  },
+  {
+    "nom": "Saint-Jory",
+    "libellecourt": "SJY",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.371619,
+      "lat": 43.738375
+    },
+    "codeinsee": "31490",
+    "codes_uic": "87611657",
+    "id": "69232ffb-7755-4cb8-99b4-78bfd13d8d9a",
+    "adresse": {
+      "rue": "60e Route Métropolitaine 820",
+      "code_postal": "31790",
+      "ville": "Saint-Jory"
+    }
+  },
+  {
+    "nom": "Montaudran",
+    "libellecourt": "MQN",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.4804356,
+      "lat": 43.5734591
+    },
+    "codeinsee": "31555",
+    "codes_uic": "87612010",
+    "id": "83042a60-be50-4825-b525-4d5786019661",
+    "adresse": {
+      "rue": "Passage de la Piste des Géants",
+      "code_postal": "31400",
+      "ville": "Toulouse"
+    }
+  },
+  {
+    "nom": "Colomiers",
+    "libellecourt": "COL",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.334221,
+      "lat": 43.603734
+    },
+    "codeinsee": "31149",
+    "codes_uic": "87611467",
+    "id": "0449296d-a082-4c47-a934-3a9e643405f1",
+    "adresse": {
+      "rue": "4bis Rue Étienne Collongues",
+      "code_postal": "31770",
+      "ville": "Colomiers"
+    }
+  },
+  {
+    "nom": "Saint-Martin du Touch",
+    "libellecourt": "SMT",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.3718548,
+      "lat": 43.5997881
+    },
+    "codeinsee": "31555",
+    "codes_uic": "87353599",
+    "id": "774613e7-8394-45ec-a474-dc07ce973ad8",
+    "adresse": {
+      "rue": "139bis Chemin de Tournefeuille",
+      "code_postal": "31300",
+      "ville": "Toulouse"
+    }
+  },
+  {
+    "nom": "Gallieni Cancéropôle",
+    "libellecourt": "OGI",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.4195801,
+      "lat": 43.5730877
+    },
+    "codeinsee": "31555",
+    "codes_uic": "87497461",
+    "id": "91750406-7ece-442f-8d96-58627dc8adb8",
+    "adresse": {
+      "rue": "44 Rue Antoine Ricord",
+      "code_postal": "31100",
+      "ville": "Toulouse"
+    }
+  },
+  {
+    "nom": "Pins-Justaret",
+    "libellecourt": "PJT",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.399645,
+      "lat": 43.479213
+    },
+    "codeinsee": "31421",
+    "codes_uic": "87618116",
+    "id": "a7781de0-dbb2-40b3-854b-dd525b569765",
+    "adresse": {
+      "rue": "17 Rue des Vignes",
+      "code_postal": "31860",
+      "ville": "Pins-Justaret"
+    }
+  },
+  {
+    "nom": "Avignonet-Lauragais",
+    "libellecourt": "AWG",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.7872687,
+      "lat": 43.3638769
+    },
+    "codeinsee": "31037",
+    "codes_uic": "87616011",
+    "id": "ae3fd7a9-7424-4cf3-a9c3-d0072bf5e03c",
+    "adresse": {
+      "rue": "13 Chemin du Vivier",
+      "code_postal": "31290",
+      "ville": "Avignonet-Lauragais"
+    }
+  },
+  {
+    "nom": "Le Toec",
+    "libellecourt": "TOE",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.4014496,
+      "lat": 43.5956037
+    },
+    "codeinsee": "31555",
+    "codes_uic": "87353573",
+    "id": "b4f22411-8b42-4820-aba2-14da89578c85",
+    "adresse": {
+      "rue": "7 Impasse Marcel Cerdan",
+      "code_postal": "31300",
+      "ville": "Toulouse"
+    }
+  },
+  {
+    "nom": "Gragnague",
+    "libellecourt": "GAG",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.567731,
+      "lat": 43.696179
+    },
+    "codeinsee": "31228",
+    "codes_uic": "87615377",
+    "id": "b8a46f01-a27c-49ae-8025-e9df827b8ce8",
+    "adresse": {
+      "rue": "330 Chemin de la Gare",
+      "code_postal": "31380",
+      "ville": "Gragnague"
+    }
+  },
+  {
+    "nom": "Saint-Agne",
+    "libellecourt": "XAE",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.450209,
+      "lat": 43.579674
+    },
+    "codeinsee": "31555",
+    "codes_uic": "87611301",
+    "id": "c48a7fd6-e79d-4e90-8738-4c36a2a8e14a",
+    "adresse": {
+      "rue": "4 Impasse Jean Pierre Moulive",
+      "code_postal": "31400",
+      "ville": "Toulouse"
+    }
+  },
+  {
+    "nom": "Lacourtensourt",
+    "libellecourt": "LNT",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.4138687,
+      "lat": 43.6638838
+    },
+    "codeinsee": "31555",
+    "codes_uic": "87611434",
+    "id": "c7144111-fb0f-4566-9d32-b0093d1e74fd",
+    "adresse": {
+      "rue": "365 Avenue des Etats Unis",
+      "code_postal": "31200",
+      "ville": "Toulouse"
+    }
+  },
+  {
+    "nom": "Labège Innopole",
+    "libellecourt": "FRV",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.5129784,
+      "lat": 43.5473613
+    },
+    "codeinsee": "31254",
+    "codes_uic": "87612002",
+    "id": "e0b81b2f-b08b-45e6-a4d6-2e45d4f7f0be",
+    "adresse": {
+      "rue": "33b La Tolosane",
+      "code_postal": "31670",
+      "ville": "Labège"
+    }
+  },
+  {
+    "nom": "Villenouvelle",
+    "libellecourt": "VNW",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.661081,
+      "lat": 43.4330358
+    },
+    "codeinsee": "31589",
+    "codes_uic": "87618215",
+    "id": "e2afb87e-10f2-470a-91f1-d638831dc6ae",
+    "adresse": {
+      "rue": "4 Rue du Chêne",
+      "code_postal": "31290",
+      "ville": "Villenouvelle"
+    }
+  },
+  {
+    "nom": "Montlaur",
+    "libellecourt": "MKJ",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.5776454,
+      "lat": 43.4752405
+    },
+    "codeinsee": "31384",
+    "codes_uic": "87618207",
+    "id": "e8bdc721-15a3-4f94-8ca6-3357ffdf92fd",
+    "adresse": {
+      "rue": "121 Chemin de la Rivière",
+      "code_postal": "31450",
+      "ville": "Montlaur"
+    }
+  },
+  {
+    "nom": "Lardenne",
+    "libellecourt": "KPL",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.3839252,
+      "lat": 43.5966262
+    },
+    "codeinsee": "31555",
+    "codes_uic": "87611939",
+    "id": "ef5524c0-f1ce-41d9-a7f9-6084f4ea9bf1",
+    "adresse": {
+      "rue": "2b Impasse Salinie",
+      "code_postal": "31100",
+      "ville": "Toulouse"
+    }
+  },
+  {
+    "nom": "Cintegabelle",
+    "libellecourt": "CBT",
+    "segment_drg": "B",
+    "position_geographique": {
+      "lon": 1.5204268,
+      "lat": 43.3054202
+    },
+    "codeinsee": "31145",
+    "codes_uic": "87611376",
+    "id": "f83587b9-6174-4dba-9ce0-bb6d5663bf38",
+    "adresse": {
+      "rue": "5 Route Nationale Vingt",
+      "code_postal": "31550",
+      "ville": "Cintegabelle"
+    }
+  },
+  {
+    "nom": "Mérenvielle",
+    "libellecourt": "MWE",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.1503303,
+      "lat": 43.6365051
+    },
+    "codeinsee": "31339",
+    "codes_uic": "87611814",
+    "id": "fb42bb13-6768-490a-aede-7f0990de5b1c",
+    "adresse": {
+      "rue": "Lahouillé",
+      "code_postal": "31530",
+      "ville": "Mérenvielle"
+    }
+  },
+  {
+    "nom": "Le Fauga",
+    "libellecourt": "FGA",
+    "segment_drg": "C",
+    "position_geographique": {
+      "lon": 1.2827183,
+      "lat": 43.4043288
+    },
+    "codeinsee": "31181",
+    "codes_uic": "87611046",
+    "id": "ff10cde8-f217-49db-b216-f0dbde31db42",
+    "adresse": {
+      "rue": "28 Chemin de la Gare",
+      "code_postal": "31410",
+      "ville": "Le Fauga"
+    }
+  }
+]
