@@ -9,9 +9,8 @@ import (
     "github.com/golang-jwt/jwt/v5"
 )
 
-type contextKey string
 
-const roleKey contextKey = "role"
+const roleKey string = "role"
 
 type AuthHandler struct {
     next http.Handler
