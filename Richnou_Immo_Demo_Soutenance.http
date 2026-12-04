@@ -1,50 +1,169 @@
 
+@agence = http://localhost:8080
+@reseau = http://localhost:8000
+@annonceId = 1
 
-@baseUrl = http://localhost:8080
-@idAnnonce = 3
-@tokenAdmin = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTYyNDczNjUsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4ifQ.h0e7cGxPUvQrJJH7VQu6MGCAOY0zx1qznJ_X6PAML6U
 
-### 1. Verifier que l'API Agence repond
-GET {{baseUrl}}/health
+### 01 - Vérifier que l'API Agence fonctionne
+GET {{agence}}/health
 
-### 2. Lister les annonces et les metadonnees de pagination
-GET {{baseUrl}}/annonces?page=1&limit=5
 
-### 3. Montrer les filtres, le tri et la pagination
-GET {{baseUrl}}/annonces?ville=Toulouse&limit=5&page=1&sort=prix
+### 02 - Récupérer toutes les annonces
+GET {{agence}}/annonces
 
-### 4. Detail d'une annonce enrichi par gRPC
-GET {{baseUrl}}/annonces/{{idAnnonce}}
 
-### 5. Authentification (optionnel, corps a adapter aux identifiants de demonstration)
-POST {{baseUrl}}/login
-Content-Type: application/json
+### 03 - Tester la pagination
+GET {{agence}}/annonces?page=1&limit=5
 
-{"username":"admin","password":"Admin123!"}
 
-### 6. Route reservee a l'administrateur (si temps disponible)
-GET {{baseUrl}}/admin/export
-Authorization: Bearer {{tokenAdmin}}
+### 04 - Tester le filtre ville et le tri
+GET {{agence}}/annonces?ville=Toulouse&sort=prix&page=1&limit=5
 
-### 7. Controle d'acces : meme endpoint sans token 
-Executer la ligne GET suivante seule pour verifier le 401.
-GET {{baseUrl}}/admin/export
 
-### DELETE - Supprimer une annonce (admin)
-DELETE http://localhost:8080/admin/annonces/20
-Authorization: Bearer {{tokenAdmin}}
+### 05 - Tester plusieurs filtres
+GET {{agence}}/annonces?type=appartement&surface_min=50&prix_max=300000
 
-### PUT - Modifier une annonce (admin)
-PUT http://localhost:8080/admin/annonces/3
-Authorization: Bearer {{{{tokenAdmin}}}}
+
+### 06 - Tester l'intégration gRPC
+# Agence récupère l'annonce puis appelle Réseau Python
+GET {{agence}}/annonces/{{annonceId}}
+
+
+### 07 - Tester une annonce inexistante (404)
+GET {{agence}}/annonces/999999
+
+
+### 08 - Tester l'API REST de Réseau
+GET {{reseau}}/villes/31000/etablissements
+
+
+### 09 - Tester un code postal invalide (400)
+GET {{reseau}}/villes/31/etablissements
+
+
+# ==========================================
+# AUTHENTIFICATION JWT
+# ==========================================
+
+### 10 - Accès administrateur sans token (401)
+GET {{agence}}/admin/export
+
+
+### 11 - Connexion administrateur
+# @name loginAdmin
+POST {{agence}}/login
 Content-Type: application/json
 
 {
-    "titre": "Appartement T3 rénové",
-    "description": "Appartement proche du centre",
-    "ville": "Colomiers",
-    "code_postal": "31770",
-    "type": "appartement",
-    "surface": 65,
-    "prix": 220000
+    "username": "admin",
+    "password": "Admin123!"
+}
+
+
+### 12 - Connexion vendeur
+# @name loginVendeur
+POST {{agence}}/login
+Content-Type: application/json
+
+{
+    "username": "vendeur",
+    "password": "Vendeur123!"
+}
+
+
+# ==========================================
+# ROUTES ADMINISTRATEUR
+# ==========================================
+
+### 13 - Exporter les annonces (admin)
+GET {{agence}}/admin/export
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+
+### 14 - Tester un vendeur sur une route admin (403)
+GET {{agence}}/admin/export
+Authorization: Bearer {{loginVendeur.response.body.$.token}}
+
+
+### 15 - Statistiques administrateur
+GET {{agence}}/admin/stats
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+
+# ==========================================
+# IMPORT, PUT ET DELETE
+# ==========================================
+
+### 16 - Importer une annonce de test
+# Attention : cette requête modifie la base de données
+POST {{agence}}/admin/import
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+[
+    {
+        "id": 9001,
+        "titre": "Annonce de test",
+        "description": "Annonce temporaire pour les tests",
+        "ville": "Toulouse",
+        "code_postal": "31000",
+        "surface": 48,
+        "prix": 180000,
+        "type": "appartement"
+    }
+]
+
+
+### 17 - Vérifier l'annonce importée
+GET {{agence}}/annonces/9001
+
+
+### 18 - Modifier l'annonce avec PUT
+PUT {{agence}}/admin/annonces/9001
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{
+    "titre": "Annonce de test modifiée",
+    "description": "Mise à jour via PUT",
+    "ville": "Toulouse",
+    "code_postal": "31000",
+    "surface": 52,
+    "prix": 185000,
+    "type": "appartement"
+}
+
+
+### 19 - Vérifier la modification
+GET {{agence}}/annonces/9001
+
+
+### 20 - Supprimer l'annonce de test
+# À exécuter après le PUT et sa vérification
+DELETE {{agence}}/admin/annonces/9001
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+
+### 21 - Vérifier la suppression (404)
+GET {{agence}}/annonces/9001
+
+
+### 22 - Supprimer une annonce inexistante (404)
+DELETE {{agence}}/admin/annonces/999999
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+
+### 23 - Modifier une annonce inexistante (404)
+PUT {{agence}}/admin/annonces/999999
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{
+    "titre": "Introuvable",
+    "description": "Test 404",
+    "ville": "Toulouse",
+    "code_postal": "31000",
+    "surface": 40,
+    "prix": 150000,
+    "type": "appartement"
 }
