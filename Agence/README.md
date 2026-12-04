@@ -100,3 +100,13 @@ Les données MongoDB restent conservées dans le volume Docker.
 
 La communication avec le service Réseau sera documentée
 après son intégration.
+
+## Client en ligne de commande
+
+Un client CLI en Go est disponible dans `Agence/client`.
+
+Depuis la racine du projet, après avoir démarré Docker :
+
+```bash
+cd Agence/client
+go run .
