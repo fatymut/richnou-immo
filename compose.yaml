@@ -6,6 +6,36 @@ services:
       - "27017:27017"
     volumes:
       - agence-data:/data/db
+  
+  mongodb-reseau:
+    image: mongo:7
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - reseau-data:/data/db
+  
+  reseau-rest:
+    image: richnou-reseau
+    command: ["python", "routes/villes.py"]
+    environment:
+      MONGO_URI: mongodb://mongodb-reseau:27017
+      HOST: 0.0.0.0
+    depends_on:
+      - mongodb-reseau
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  reseau-grpc:
+    image: richnou-reseau
+    command: ["python", "server.py"]
+    environment:
+      MONGO_URI: mongodb://mongodb-reseau:27017
+      HOST: 0.0.0.0
+    depends_on:
+      - mongodb-reseau
+    ports:
+      - "127.0.0.1:50051:50051"
 
 volumes:
   agence-data:
+  reseau-data:
