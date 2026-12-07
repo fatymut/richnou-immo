@@ -8,59 +8,11 @@
 GET {{agence}}/health
 
 
-### 02 - Récupérer toutes les annonces
-GET {{agence}}/annonces
-
-
-### 03 - Tester la pagination
-GET {{agence}}/annonces?page=1&limit=5
-
-
-### 04 - Tester le filtre ville et le tri
-GET {{agence}}/annonces?ville=Toulouse&sort=prix&page=1&limit=5
-
-
-### 05 - Tester plusieurs filtres
-GET {{agence}}/annonces?type=appartement&surface_min=50&prix_max=300000
-
-
-### 06 - Tester l'intégration gRPC
-# Agence récupère l'annonce puis appelle Réseau Python
-GET {{agence}}/annonces/{{annonceId}}
-
-
-### 07 - Tester une annonce inexistante (404)
-GET {{agence}}/annonces/999999
-
-
-### 08 - Tester l'API REST de Réseau
-GET {{reseau}}/villes/31000/etablissements
-
-
-### 09 - Tester un code postal invalide (400)
-GET {{reseau}}/villes/31/etablissements
-
-
 # ==========================================
 # AUTHENTIFICATION JWT
 # ==========================================
 
-### 10 - Accès administrateur sans token (401)
-GET {{agence}}/admin/export
-
-
-### 11 - Connexion administrateur
-# @name loginAdmin
-POST {{agence}}/login
-Content-Type: application/json
-
-{
-    "username": "admin",
-    "password": "Admin123!"
-}
-
-
-### 12 - Connexion vendeur
+### 02 - Connexion vendeur
 # @name loginVendeur
 POST {{agence}}/login
 Content-Type: application/json
@@ -71,21 +23,87 @@ Content-Type: application/json
 }
 
 
+### 03 - Connexion administrateur
+# @name loginAdmin
+POST {{agence}}/login
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "Admin123!"
+}
+
+
 # ==========================================
-# ROUTES ADMINISTRATEUR
+# ROUTES ANNONCES - JWT OBLIGATOIRE
 # ==========================================
 
-### 13 - Exporter les annonces (admin)
+### 04 - Tester les annonces sans connexion (401)
+GET {{agence}}/annonces
+
+
+### 05 - Récupérer toutes les annonces avec un JWT vendeur
+GET {{agence}}/annonces
+Authorization: Bearer {{loginVendeur.response.body.$.token}}
+
+
+### 06 - Tester la pagination
+GET {{agence}}/annonces?page=1&limit=5
+Authorization: Bearer {{loginVendeur.response.body.$.token}}
+
+
+### 07 - Tester le filtre ville et le tri
+GET {{agence}}/annonces?ville=Toulouse&sort=prix&page=1&limit=5
+Authorization: Bearer {{loginVendeur.response.body.$.token}}
+
+
+### 08 - Tester plusieurs filtres
+GET {{agence}}/annonces?type=appartement&surface_min=50&prix_max=300000
+Authorization: Bearer {{loginVendeur.response.body.$.token}}
+
+
+### 09 - Tester l'intégration gRPC
+# Agence récupère l'annonce puis appelle Réseau Python
+GET {{agence}}/annonces/{{annonceId}}
+Authorization: Bearer {{loginVendeur.response.body.$.token}}
+
+
+### 10 - Tester une annonce inexistante (404)
+GET {{agence}}/annonces/999999
+Authorization: Bearer {{loginVendeur.response.body.$.token}}
+
+
+# ==========================================
+# API REST RESEAU
+# ==========================================
+
+### 11 - Tester l'API REST de Réseau
+GET {{reseau}}/villes/31000/etablissements
+
+
+### 12 - Tester un code postal invalide (400)
+GET {{reseau}}/villes/31/etablissements
+
+
+# ==========================================
+# SECURITE ET ROUTES ADMINISTRATEUR
+# ==========================================
+
+### 13 - Accès administrateur sans token (401)
+GET {{agence}}/admin/export
+
+
+### 14 - Exporter les annonces (admin)
 GET {{agence}}/admin/export
 Authorization: Bearer {{loginAdmin.response.body.$.token}}
 
 
-### 14 - Tester un vendeur sur une route admin (403)
+### 15 - Tester un vendeur sur une route admin (403)
 GET {{agence}}/admin/export
 Authorization: Bearer {{loginVendeur.response.body.$.token}}
 
 
-### 15 - Statistiques administrateur
+### 16 - Statistiques administrateur
 GET {{agence}}/admin/stats
 Authorization: Bearer {{loginAdmin.response.body.$.token}}
 
@@ -94,7 +112,7 @@ Authorization: Bearer {{loginAdmin.response.body.$.token}}
 # IMPORT, PUT ET DELETE
 # ==========================================
 
-### 16 - Importer une annonce de test
+### 17 - Importer une annonce de test
 # Attention : cette requête modifie la base de données
 POST {{agence}}/admin/import
 Authorization: Bearer {{loginAdmin.response.body.$.token}}
@@ -114,11 +132,12 @@ Content-Type: application/json
 ]
 
 
-### 17 - Vérifier l'annonce importée
+### 18 - Vérifier l'annonce importée avec le JWT vendeur
 GET {{agence}}/annonces/9001
+Authorization: Bearer {{loginVendeur.response.body.$.token}}
 
 
-### 18 - Modifier l'annonce avec PUT
+### 19 - Modifier l'annonce avec PUT (admin)
 PUT {{agence}}/admin/annonces/9001
 Authorization: Bearer {{loginAdmin.response.body.$.token}}
 Content-Type: application/json
@@ -134,26 +153,28 @@ Content-Type: application/json
 }
 
 
-### 19 - Vérifier la modification
+### 20 - Vérifier la modification avec le JWT vendeur
 GET {{agence}}/annonces/9001
+Authorization: Bearer {{loginVendeur.response.body.$.token}}
 
 
-### 20 - Supprimer l'annonce de test
+### 21 - Supprimer l'annonce de test (admin)
 # À exécuter après le PUT et sa vérification
 DELETE {{agence}}/admin/annonces/9001
 Authorization: Bearer {{loginAdmin.response.body.$.token}}
 
 
-### 21 - Vérifier la suppression (404)
+### 22 - Vérifier la suppression (404)
 GET {{agence}}/annonces/9001
+Authorization: Bearer {{loginVendeur.response.body.$.token}}
 
 
-### 22 - Supprimer une annonce inexistante (404)
+### 23 - Supprimer une annonce inexistante (404)
 DELETE {{agence}}/admin/annonces/999999
 Authorization: Bearer {{loginAdmin.response.body.$.token}}
 
 
-### 23 - Modifier une annonce inexistante (404)
+### 24 - Modifier une annonce inexistante (404)
 PUT {{agence}}/admin/annonces/999999
 Authorization: Bearer {{loginAdmin.response.body.$.token}}
 Content-Type: application/json

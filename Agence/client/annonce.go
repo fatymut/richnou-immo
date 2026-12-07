@@ -1,3 +1,4 @@
+
 package main
 
 import (
@@ -5,13 +6,22 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
-"richnou-immo/agence/proto"
+
 	"richnou-immo/agence/models"
+	reseau "richnou-immo/agence/proto"
 )
 
 func AfficherAnnonces(address string) {
 
-	resp, err := http.Get(address)
+	req, err := http.NewRequest("GET", address, nil)
+	if err != nil {
+		fmt.Println("Erreur de création de la requête :", err)
+		return
+	}
+
+	req.Header.Set("Authorization", "Bearer "+tokenSession)
+
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		fmt.Println("Erreur de récupération des annonces :", err)
 		return
@@ -25,7 +35,6 @@ func AfficherAnnonces(address string) {
 
 	var resultat struct {
 		Annonces []models.Annonce `json:"annonces"`
-		
 	}
 
 	err = json.NewDecoder(resp.Body).Decode(&resultat)
@@ -55,7 +64,15 @@ func AfficherAnnonces(address string) {
 
 func AfficherUneAnnonce(address string) {
 
-	resp, err := http.Get(address)
+	req, err := http.NewRequest("GET", address, nil)
+	if err != nil {
+		fmt.Println("Erreur de création de la requête :", err)
+		return
+	}
+
+	req.Header.Set("Authorization", "Bearer "+tokenSession)
+
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		fmt.Println("Erreur de récupération de l'annonce :", err)
 		return
@@ -67,9 +84,8 @@ func AfficherUneAnnonce(address string) {
 		return
 	}
 
-	// La réponse JSON contient un objet "annonce"
 	var resultat struct {
-		Annonce models.Annonce `json:"annonce"`
+		Annonce        models.Annonce        `json:"annonce"`
 		Etablissements []reseau.Etablissement `json:"etablissements"`
 	}
 
@@ -92,18 +108,18 @@ func AfficherUneAnnonce(address string) {
 
 	fmt.Println("\nÉtablissements à proximité :")
 
-if len(resultat.Etablissements) == 0 {
-    fmt.Println("Aucun établissement trouvé.")
-    return
-}
+	if len(resultat.Etablissements) == 0 {
+		fmt.Println("Aucun établissement trouvé.")
+		return
+	}
 
-for _, etablissement := range resultat.Etablissements {
-    fmt.Printf(
-        "Titre : %s | Catégorie : %s\n",
-        etablissement.Titre,
-        etablissement.Categorie,
-    )
-}
+	for _, etablissement := range resultat.Etablissements {
+		fmt.Printf(
+			"Titre : %s | Catégorie : %s\n",
+			etablissement.Titre,
+			etablissement.Categorie,
+		)
+	}
 }
 
 func RechercherAnnonces() {
@@ -180,3 +196,4 @@ func AfficherAnnonceParID(id string) {
 
 	AfficherUneAnnonce(adresse)
 }
+
