@@ -1,12 +1,12 @@
 [
   {
-    "id": 9002,
+    "id": 9003,
     "titre": "Appartement test CLI",
     "description": "Annonce créée depuis le client CLI",
     "ville": "Toulouse",
-    "code_postal": "31000",
+    "code_postal": "38000",
     "surface": 50,
-    "prix": 190000,
+    "prix": 170000,
     "type": "appartement"
   }
 ]

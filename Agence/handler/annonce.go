@@ -99,22 +99,6 @@ func GetAnnonces(w http.ResponseWriter, r *http.Request) {
 		filter["prix"] = bson.M{"$lte": prixMax}
 	}
 
-	if r.URL.Query().Get("prix_min") != "" {
-		prixMin, err := strconv.ParseFloat(r.URL.Query().Get("prix_min"), 64)
-
-		if err != nil || math.IsNaN(prixMin) || math.IsInf(prixMin, 0) {
-			http.Error(w, "prix_min doit être un nombre", http.StatusBadRequest)
-			return
-		}
-
-		if prixMin < 1 {
-			http.Error(w, "prix_min doit être superieur a 0", http.StatusBadRequest)
-			return
-		}
-
-		filter["prix"] = bson.M{"$gte": prixMin}
-	}
-
 	if r.URL.Query().Get("type") != "" {
 		typeAnnonce := r.URL.Query().Get("type")
 
