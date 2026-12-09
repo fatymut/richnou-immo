@@ -20,7 +20,7 @@ func Login(w http.ResponseWriter, r *http.Request) {
 
     user, err := database.GetUserByUsername(r.Context(), loginReq.Username)
     if err != nil {
-        http.Error(w, "Utilisateur inexistant", http.StatusUnauthorized)
+        http.Error(w, "Mot de passe ou identifiant incorrect", http.StatusUnauthorized)
         return
     }
 
@@ -28,7 +28,7 @@ func Login(w http.ResponseWriter, r *http.Request) {
         []byte(user.PasswordHash),
         []byte(loginReq.Password),
     ); err != nil {
-        http.Error(w, "Mot de passe incorrect", http.StatusUnauthorized)
+        http.Error(w, "Mot de passe ou identifiant incorrect", http.StatusUnauthorized)
         return
     }
 
